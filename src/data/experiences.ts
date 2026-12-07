@@ -5,54 +5,69 @@ export interface ExperienceItem {
   location: string;
   description: string;
   achievements: string[];
+  tags?: string[];
   links?: { label: string; url: string }[];
 }
- 
- export const experiences: ExperienceItem[] = [
-     {
-      title: "Frontend Developer Trainee",
-      company: "IXCoders",
-      period: "Oct 2025 - Present · 2 mos",
-      location: "On-site",
-      description:
-        "Participating in iXcoder’s development team and contributing to collaborative training projects. Gaining hands-on experience in frontend development using HTML, CSS, JavaScript, and React. Building responsive and interactive web applications following best practices. Enhancing teamwork skills and practical experience in a professional development environment.",
-      achievements: [
-        "Hands-on experience in React, JavaScript, HTML, and CSS",
-        "Contributed to collaborative training projects",
-        "Built responsive and interactive web applications",
-        "Enhanced teamwork and Agile development skills",
-      ],
-      links: [{ label: "IXCoders", url: "https://ixcoders.com" }],
-    },
-    {
-      title: "Frontend Development Trainee",
-      company: "Sanad Youth سند الشباب",
-      period: "Aug 2025 - Present · 4 mos",
-      location: "Damascus, Syria · On-site",
-      description:
-        "Gained solid foundations in web development, including HTML, CSS, JavaScript, and React.js. Contributed to building and improving user interfaces. Learned best practices in responsive and accessible design.",
-      achievements: [
-        "Learned React.js, Redux.js, TypeScript, and Tailwind CSS",
-        "Built and improved user interfaces",
-        "Applied best practices in responsive and accessible design",
-        "Contributed to real projects in a professional environment",
-      ],
-      links: [{ label: "Sanad Youth", url: "https://sanadyouth.org" }],
-    },
-    {
-      title: "Frontend Developer",
-      company: "Freelance | Self-Employed",
-      period: "Sep 2024 - Present · 1 yr 3 mos",
-      location: "Remote",
-      description:
-        "Worked on diverse freelance projects delivering responsive, user-friendly web applications. Applied modern frontend technologies such as React, Redux, Zustand, and React Query. Focused on clean code, performance optimization, and reusability. Developed strong skills in client communication, requirements analysis, and independent project management, while continuously improving teamwork and collaboration abilities.",
-      achievements: [
-        "Delivered multiple responsive web applications",
-        "Used React, Redux, Zustand, and React Query for modern projects",
-        "Focused on clean code, performance, and reusability",
-        "Strengthened client communication and project management skills",
-      ],
-      links: [{ label: "GitHub", url: "https://github.com/YumnaAtaba3" }],
-    },
-  ];
 
+export const experiences: ExperienceItem[] = [
+  {
+    title: "Frontend Developer",
+    company: "Reem Link Software",
+    period: "April 2026 – Present",
+    location: "Full-Time · On-Site",
+    description:
+      "Building scalable enterprise dashboards and SEO-optimized web apps using React.js, TypeScript, and Next.js in an Agile/Scrum team.",
+    achievements: [
+      "Architect reusable UI systems with Clean Architecture, Redux Toolkit, Zustand & React Query.",
+      "Core contributor to enterprise Event & Workforce Management platforms with RBAC and Arabic RTL.",
+      "Deliver responsive, SEO-friendly Next.js interfaces alongside backend and design teams.",
+    ],
+    tags: ["React.js", "TypeScript", "Next.js", "Zustand", "React Query"],
+    links: [
+      { label: "reemlink.com", url: "https://reemlink.com/" },
+      { label: "ReemLink Workspace", url: "https://tasks.reemlink.com/login" },
+    ],
+  },
+  {
+    title: "Freelance Frontend Developer",
+    company: "Self-Employed",
+    period: "2024 – 2026",
+    location: "Remote",
+    description:
+      "Delivered responsive, client-tailored web applications with modern React, TypeScript, and Tailwind CSS.",
+    achievements: [
+      "Built reusable component systems and RESTful API integrations for diverse business needs.",
+      "Focused on performance, clean code, and responsive mobile-first UX.",
+    ],
+    tags: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+    links: [{ label: "GitHub", url: "https://github.com/YumnaAtaba3" }],
+  },
+  {
+    title: "Frontend Developer Trainee",
+    company: "IXCoders",
+    period: "Oct 2025 – Jan 2026",
+    location: "On-Site",
+    description:
+      "Developed responsive React.js interfaces and reusable components in collaborative Agile team projects.",
+    achievements: [
+      "Built modular React interfaces following modern frontend best practices.",
+      "Collaborated using Git workflows and Agile sprint practices.",
+    ],
+    tags: ["React.js", "JavaScript", "Agile/Scrum", "Git"],
+    links: [{ label: "IXCoders", url: "https://ixcoders.com" }],
+  },
+  {
+    title: "Frontend Development Trainee",
+    company: "Sanad Youth",
+    period: "Aug 2025 – Oct 2025",
+    location: "Damascus · On-Site",
+    description:
+      "Gained hands-on experience building practical frontend projects with React.js, TypeScript, Redux, and Tailwind CSS.",
+    achievements: [
+      "Built responsive, accessible interfaces with structured state management.",
+      "Applied TypeScript and Redux across real-world training projects.",
+    ],
+    tags: ["React.js", "TypeScript", "Redux", "Tailwind CSS"],
+    links: [{ label: "Sanad Youth", url: "https://sanadyouth.org" }],
+  },
+];

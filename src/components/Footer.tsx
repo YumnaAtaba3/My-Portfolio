@@ -68,7 +68,6 @@ const Footer: React.FC = () => {
 
   const contactInfo = [
     "Damascus, Syria",
-    "+963 962 881 645",
     "yumnaataba33@gmail.com",
   ];
 
@@ -79,8 +78,8 @@ const Footer: React.FC = () => {
       <ParticleSystem />
       {/* Floating subtle glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute w-72 h-72 bg-blue-500/20 blur-[120px] rounded-full top-10 left-0 animate-pulse" />
-        <div className="absolute w-72 h-72 bg-purple-500/20 blur-[120px] rounded-full bottom-0 right-0 animate-pulse delay-1000" />
+        <div className="absolute w-72 h-72 bg-pink-500/15 blur-[130px] rounded-full top-10 left-0 animate-pulse" />
+        <div className="absolute w-72 h-72 bg-rose-500/15 blur-[130px] rounded-full bottom-0 right-0 animate-pulse delay-1000" />
       </div>
 
       <div className="section-container py-16 relative z-10">
@@ -96,9 +95,9 @@ const Footer: React.FC = () => {
               Yumna Ataba
             </div>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-md">
-              Frontend Developer passionate about creating beautiful,
-              functional, and user-friendly web and mobile applications using
-              modern technologies.
+              Frontend Developer & Software Engineer crafting scalable,
+              production-ready web applications with React.js, TypeScript,
+              Next.js, and modern frontend architecture.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social, i) => (
@@ -154,14 +153,14 @@ const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border gap-2 md:gap-0">
           <div className="flex flex-col md:flex-row items-center gap-1 text-muted-foreground text-sm text-center md:text-left">
             <span>© {currentYear} Yumna Ataba. Made with</span>
-            <Heart className="w-4 h-4 text-red-500 animate-pulse mx-auto md:mx-1" />
+            <Heart className="w-4 h-4 text-primary animate-pulse mx-auto md:mx-1" />
             <span>and lots of coffee ☕</span>
           </div>
 
           <motion.button
             onClick={scrollToTop}
-            className="group flex items-center gap-2 px-4 py-2 glass-card rounded-full hover-lift transition-all duration-300 text-sm font-medium mt-4 md:mt-0"
-            whileHover={{ scale: 1.05 }}
+            className="group flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-card border border-pink-200/80 dark:border-border rounded-full hover:border-pink-400 hover:text-pink-600 hover:bg-pink-50/50 shadow-sm hover:-translate-y-0.5 transition-all duration-300 text-sm font-semibold mt-4 md:mt-0"
+            whileTap={{ scale: 0.97 }}
           >
             Back to Top
             <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300" />

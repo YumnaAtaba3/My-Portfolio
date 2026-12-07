@@ -6,7 +6,7 @@ export interface Project {
   id: number;
   title: string;
   category: "web" | "mobile";
-  techType?: "react" | "vanilla"; 
+  techType?: "react" | "vanilla";
   duration: string;
   role: string;
   technologies: string[];
@@ -16,260 +16,402 @@ export interface Project {
   outcome: string;
   features: string[];
   image: string;
+  images?: string[];
+  imageClassName?: string;
   liveUrl: string;
   githubUrl: string;
 }
 
-import multimartImage from '@/assets/image.png';
-import ecomScreenshot from '../assets/Screenshot 2025-11-03 122320.png';
-import travel from "../assets/Screenshot 2025-11-03 122926.png";
-import dwello from "../assets/dwello.png";
-import hosting from "../assets/Screenshot 2025-11-03 124023.png";
-import mercation from "../assets/Screenshot 2025-11-04 105301.png";
-import umbra from "../assets/Screenshot 2025-11-13 203657.png";
+// New projects from photos-lab
+import flowBuilderImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121343.png";
+import flowAnalyticsImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121132.png";
+import flowTasksImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121013.png";
+import flowScreen4 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121056.png";
+import flowScreen5 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121239.png";
+import flowScreen6 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121418.png";
+
+import tasksRolesImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095014.png";
+import tasksArchiveImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095154.png";
+import tasksLoginImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 094941.png";
+import tasksScreen4 from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095259.png";
+
+import reemlinkImg from "../assets/photos-lab/reemlink/Screenshot 2026-12-07 093617.png";
+
+import ssbEventsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122143.png";
+import ssbLifecycleImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122235.png";
+import ssbSupervisorsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122304.png";
+import ssbLoginImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122039.png";
+
+import maxiHeroImg from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122417.png";
+import maxiScreen2 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122454.png";
+import maxiScreen3 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 2522.png";
+
+// Existing core projects
+import umbraImg from "../assets/Screenshot 2025-11-13 203657.png";
 import finzaImg from "../assets/finza.png";
 import complaintsImg from "../assets/compliants.png";
+import ecomScreenshot from "../assets/Screenshot 2025-11-03 122320.png";
+
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'Umbra – Comprehensive Visitor Management Platform',
-    category: 'web',
-    techType: 'react',
-    duration: '4 months',
-    role: 'Frontend Developer',
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Pusher', 'REST API', 'Face Recognition API', 'Fingerprint Scanner API'],
-    description: 'A real-time IoT-enabled visitor management platform for university entrepreneurship centers.',
-    challenge: 'Needed a secure and scalable platform for managing visitors and events.',
-    solution: 'Built interactive frontend with React/TypeScript and real-time dashboards with Pusher.',
-    outcome: 'Delivered fully functional system for deployment at Digit Innovation Center.',
-    features: ['Real-time visitor tracking', 'Dynamic dashboards', 'Event management', 'Access control', 'Responsive UI/UX'],
-    image: umbra,
-    liveUrl: '#',
-    githubUrl: '#'
+    title: "Flow — AI-Powered Workflow Automation Platform",
+    category: "web",
+    techType: "react",
+    duration: "July 2026",
+    role: "Frontend Developer | AI Integration (Graduation Project)",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "React Flow",
+      "Python",
+      "RAG",
+    ],
+    description:
+      "A no-code visual workflow automation platform supporting sequential, branching, and parallel execution, integrated with AI Agents and RAG Knowledge Bases.",
+    challenge:
+      "Designing an intuitive node-based canvas capable of configuring complex conditional workflows, human-in-the-loop approvals, and real-time AI execution analytics.",
+    solution:
+      "Built a modular React Flow visual builder with Zustand state management, interactive node configuration panels, human task boards, and Python RAG service integration.",
+    outcome:
+      "Delivered a complete graduation project featuring live workflow generation, execution monitoring, performance analytics, and team management.",
+    features: [
+      "No-code visual workflow builder (React Flow)",
+      "AI Agent & RAG Knowledge Base interfaces",
+      "Human-in-the-loop task approval board",
+      "Real-time execution analytics & bottleneck tracking",
+    ],
+    image: flowBuilderImg,
+    images: [
+      flowBuilderImg,
+      flowAnalyticsImg,
+      flowTasksImg,
+      flowScreen4,
+      flowScreen5,
+      flowScreen6,
+    ],
+    liveUrl: "#",
+    githubUrl: "#",
   },
   {
     id: 2,
-    title: 'Key-Work – E-Commerce Website',
-    category: 'web',
-    techType: 'react',
-    duration: '2 weeks',
-    role: 'Frontend Developer',
-    technologies: ['React.js', 'TypeScript', 'Material-UI', 'Framer Motion', 'Axios', 'React Router', 'LocalStorage'],
-    description: 'A modern, fully responsive e-commerce web application.',
-    challenge: 'Develop an engaging shopping interface without backend logic.',
-    solution: 'Implemented React frontend with Material-UI and Framer Motion.',
-    outcome: 'Delivered fully functional prototype demonstrating strong UI design.',
-    features: ['Dynamic product listings', 'Cart system', 'Checkout flow', 'Authentication', 'Smooth transitions'],
-    image: ecomScreenshot,
-    liveUrl: 'https://yumnaataba3.github.io/E-commerce-Final-project',
-    githubUrl: 'https://github.com/YumnaAtaba3/E-commerce-Final-project'
+    title: "SSB — Event & Workforce Management Platform",
+    category: "web",
+    techType: "react",
+    duration: "May 2026",
+    role: "Frontend Developer — Reem Link Software",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "React Query",
+      "Leaflet",
+      "Recharts",
+      "Zod",
+      "Firebase",
+      "i18next",
+    ],
+    description:
+      "An enterprise event lifecycle and security workforce management platform (SSB) for coordinating events, security guards, supervisors, applications, and live operational monitoring.",
+    challenge:
+      "Managing multi-stage event lifecycles, interactive geolocation maps, supervisor permissions, and real-time notifications in a full Arabic RTL enterprise dashboard.",
+    solution:
+      "Built modular React and TypeScript interfaces with Leaflet interactive maps, Zustand & React Query state management, Zod validation, RBAC controls, and Firebase notifications.",
+    outcome:
+      "Streamlined end-to-end event coordination, staff onboarding, attendance, and operational oversight for security and event teams.",
+    features: [
+      "Event lifecycle management (draft, upcoming, active, closed, completed)",
+      "Interactive Leaflet map & venue geofencing",
+      "Role-based access control (RBAC) for supervisors & staff",
+      "Applications, attendance, analytics & Arabic RTL support",
+    ],
+    image: ssbEventsImg,
+    images: [ssbEventsImg, ssbLifecycleImg, ssbSupervisorsImg, ssbLoginImg],
+    liveUrl: "#",
+    githubUrl: "#",
   },
   {
     id: 3,
-    title: 'Hotel & Travel Booking App',
-    category: 'mobile',
-    duration: '4 months',
-    role: 'Frontend Developer',
-    technologies: ['Flutter', 'Dart', 'Firebase', 'Google Maps API', 'BLoC'],
-    description: 'A cross-platform mobile app for hotel and flight bookings.',
-    challenge: 'Integrate booking, maps, and secure payments in one app.',
-    solution: 'Built frontend using Flutter with BLoC and Firebase integration.',
-    outcome: 'Delivered production-ready mobile app with smooth user experience.',
-    features: ['Cross-platform app', 'Booking modules', 'Google Maps integration', 'Admin dashboard', 'User reviews'],
-    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop',
-    liveUrl: '#',
-    githubUrl: '#'
+    title: "ReemLink Workspace — Enterprise Tasks & Archive Platform",
+    category: "web",
+    techType: "react",
+    duration: "2026",
+    role: "Frontend Developer — Reem Link Software",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "React Query",
+      "Zod",
+      "i18next",
+    ],
+    description:
+      "An enterprise workspace platform for company hierarchy & RBAC role trees, project and task tracking, employee requests, audit logs, and an electronic document archive with a built-in rich editor.",
+    challenge:
+      "Designing a visual hierarchical roles tree and an in-browser rich document archive editor while maintaining clean bilingual RTL/LTR usability.",
+    solution:
+      "Architected scalable feature modules with TypeScript, Zustand, React Query, interactive org-chart permissions, and seamless document editing and archiving workflows.",
+    outcome:
+      "Centralized team operations, permissions, and document archiving in one unified workspace.",
+    features: [
+      "Interactive hierarchical RBAC roles & permissions tree",
+      "Electronic archive with built-in document editor",
+      "Projects, tasks, employee requests & audit logs",
+      "Full Arabic RTL & English interface",
+    ],
+    image: tasksRolesImg,
+    images: [tasksRolesImg, tasksArchiveImg, tasksScreen4, tasksLoginImg],
+    liveUrl: "https://tasks.reemlink.com/login",
+    githubUrl: "#",
   },
   {
     id: 4,
-    title: 'Mercatino – E-Commerce Web App',
-    category: 'web',
-    techType: 'vanilla',
-    duration: '3 days',
-    role: 'Frontend Developer',
-    technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript', 'Swiper.js', 'LocalStorage'],
-    description: 'A lightweight and responsive e-commerce web app.',
-    challenge: 'Design a responsive storefront without backend.',
-    solution: 'Implemented frontend using Tailwind CSS and Vanilla JS.',
-    outcome: 'Delivered mobile-friendly e-commerce experience.',
-    features: ['Responsive shopping', 'Swiper sliders', 'LocalStorage cart', 'Interactive modals', 'Clean Tailwind design'],
-    image: mercation,
-    liveUrl: 'https://mercatino-nine.vercel.app/',
-    githubUrl: 'https://github.com/YumnaAtaba3/Mercatino.git'
+    title: "ReemLink Software — Digital Solutions Platform",
+    category: "web",
+    techType: "react",
+    duration: "2026",
+    role: "Frontend Developer — Reem Link Software",
+    technologies: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "SEO Optimization",
+      "i18next",
+    ],
+    description:
+      "The official corporate web platform for Reem Link Software showcasing integrated digital management systems, services, methodology, and interactive product previews.",
+    challenge:
+      "Delivering a high-converting, SEO-optimized bilingual corporate presence that clearly communicates complex enterprise software solutions.",
+    solution:
+      "Built a responsive, fast-loading interface with clean Arabic RTL typography, structured service showcases, and interactive device mockups.",
+    outcome:
+      "Elevated brand visibility and streamlined client onboarding across multiple markets.",
+    features: [
+      "SEO-friendly architecture",
+      "Bilingual Arabic RTL / English interface",
+      "Responsive device mockups & service catalog",
+      "Direct inquiry & WhatsApp integration",
+    ],
+    image: reemlinkImg,
+    images: [reemlinkImg],
+    liveUrl: "https://reemlink.com/",
+    githubUrl: "#",
   },
-  // {
-  //   id: 5,
-  //   title: 'Multimart – E-Commerce Platform',
-  //   category: 'web',
-  //   techType: 'react',
-  //   duration: '3 weeks',
-  //   role: 'Frontend Developer',
-  //   technologies: ['React.js', 'Redux Toolkit', 'React Router', 'React Bootstrap'],
-  //   description: 'A complete e-commerce frontend platform.',
-  //   challenge: 'Create robust shopping experience with real-time updates.',
-  //   solution: 'Developed frontend using React and Redux Toolkit.',
-  //   outcome: 'Delivered scalable e-commerce interface.',
-  //   features: ['Redux cart management', 'Dynamic product pages', 'Real-time pricing', 'Responsive React Bootstrap UI', 'Scalable components'],
-  //   image: multimartImage,
-  //   liveUrl: 'https://multimart-ecommerce.onrender.com',
-  //   githubUrl: ''
-  // },
+  {
+    id: 5,
+    title: "Maxi Barber Shop — Luxury Grooming Web App",
+    category: "web",
+    techType: "react",
+    duration: "2026",
+    role: "Frontend Developer",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "i18next",
+      "Responsive Design",
+    ],
+    description:
+      "A luxury European barbershop web application built for Maxi Barber Shop in Appenweier, featuring service menus, gallery, client reviews, and route planning.",
+    challenge:
+      "Creating an upscale, dark-and-gold luxury aesthetic with multilingual support and clear calls to action for local clients.",
+    solution:
+      "Built a responsive React and TypeScript interface with refined serif typography, multilingual switching, and quick navigation to services and location.",
+    outcome:
+      "Provided a distinctive online presence reflecting the shop's premium grooming standards.",
+    features: [
+      "Luxury gold-on-dark visual identity",
+      "Multilingual German / English support",
+      "Services, gallery, and customer reviews",
+      "Quick call and route planning integration",
+    ],
+    image: maxiHeroImg,
+    images: [maxiHeroImg, maxiScreen2, maxiScreen3],
+    liveUrl: "https://www.maxibarbershop.com/",
+    githubUrl: "#",
+  },
   {
     id: 6,
-    title: 'Travel Landing Page',
-    category: 'web',
-    techType: 'vanilla',
-    duration: '2 days',
-    role: 'Frontend Developer',
-    technologies: ['HTML5', 'CSS3', 'Bootstrap 5', 'Swiper.js', 'JavaScript (ES6+)'],
-    description: 'A modern travel landing page with multi-language support.',
-    challenge: 'Create a compelling landing page with theme switching.',
-    solution: 'Implemented theme toggling and translation using JSON and Vanilla JS.',
-    outcome: 'Fully responsive landing page with polished UX.',
-    features: ['Light/Dark theme toggle', 'Multi-language support', 'Swiper testimonial slider', 'Bootstrap responsive layout', 'Optimized UX'],
-    image: travel,
-    liveUrl: 'https://travel-landing-page-test.netlify.app/',
-    githubUrl: 'https://github.com/YumnaAtaba3/travel-test.git'
+    title: "Finza — Advanced Banking System",
+    category: "web",
+    techType: "react",
+    duration: "2025",
+    role: "Software Engineer — Academic Project",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "MySQL",
+      "UML",
+      "Design Patterns",
+      "SOLID Principles",
+    ],
+    description:
+      "A modular banking system designed with SOLID principles and six software design patterns: Strategy, State, Observer, Composite, Adapter, and Chain of Responsibility.",
+    challenge:
+      "Avoiding monolithic banking logic by cleanly structuring complex accounts, transactions, notifications, and external integrations.",
+    solution:
+      "Architected a decoupled system using behavioral and structural design patterns paired with full UML documentation and a clean React/TypeScript interface.",
+    outcome:
+      "Delivered a scalable, maintainable banking platform demonstrating clean software architecture.",
+    features: [
+      "6 Design Patterns (Strategy, State, Observer, Composite, Adapter, Chain of Responsibility)",
+      "Hierarchical account & transaction management",
+      "Scheduled transfers & real-time notifications",
+      "Comprehensive UML architecture documentation",
+    ],
+    image: finzaImg,
+    liveUrl: "#",
+    githubUrl: "https://github.com/danasaadeh/advanced-banking-system",
   },
   {
     id: 7,
-    title: 'Dwello – Real Estate Landing Page',
-    category: 'web',
-    techType: 'vanilla',
-    duration: '2 days',
-    role: 'Frontend Developer',
-    technologies: ['HTML5', 'TailwindCSS', 'Swiper.js', 'JavaScript (ES6+)'],
-    description: 'A responsive landing page for real estate agencies.',
-    challenge: 'Maintain elegant UI consistency across languages.',
-    solution: 'Developed with TailwindCSS and Vanilla JS, with bilingual support.',
-    outcome: 'Delivered fast and user-friendly frontend.',
-    features: ['Multi-language support', 'Tailwind responsive layout', 'Interactive testimonials', 'High-performance UI', 'Clear structure'],
-    image: dwello,
-    liveUrl: 'https://dwello-landing-page.vercel.app/',
-    githubUrl: 'https://github.com/YumnaAtaba3/Dwello-landing-page-'
+    title: "Umbra — Visitor Management Platform",
+    category: "web",
+    techType: "react",
+    duration: "2024",
+    role: "Frontend Developer — Digit Innovation Center, Damascus",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs",
+      "Pusher",
+    ],
+    description:
+      "A real-time visitor management dashboard developed for Digit Innovation Center in Damascus, integrating REST APIs and Pusher for live updates and visitor operations.",
+    challenge:
+      "Providing instant visibility into visitor check-ins, events, and access control with zero manual page refreshes.",
+    solution:
+      "Built a responsive React and TypeScript dashboard powered by RESTful APIs and Pusher WebSockets for live state synchronization.",
+    outcome:
+      "Delivered a reliable real-time operations platform for efficient center management.",
+    features: [
+      "Real-time visitor tracking via Pusher",
+      "Dynamic operational dashboards",
+      "Event & access control management",
+      "Clean, responsive TypeScript UI",
+    ],
+    image: umbraImg,
+    imageClassName: "object-center",
+    liveUrl: "#",
+    githubUrl: "#",
   },
-  // {
-  //   id: 8,
-  //   title: 'Hosting Company – Landing Page',
-  //   category: 'web',
-  //   techType: 'vanilla',
-  //   duration: '2 days',
-  //   role: 'Frontend Developer',
-  //   technologies: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript (Vanilla)', 'Swiper.js', 'Bootstrap Icons'],
-  //   description: 'A professional landing page for a hosting company.',
-  //   challenge: 'High-performance interface with clear pricing visibility.',
-  //   solution: 'Built layout with Bootstrap 5 and Vanilla JS for interactivity.',
-  //   outcome: 'Responsive, conversion-focused landing page.',
-  //   features: ['Autoplay sliders', 'Tabbed pricing', 'Responsive layout', 'Smooth animations', 'Mobile-first optimization'],
-  //   image: hosting,
-  //   liveUrl: 'https://hosting-company-kappa.vercel.app/',
-  //   githubUrl: 'https://github.com/YumnaAtaba3/Hosting-Company.git'
-  // },
   {
-  id: 9,
-  title: "Finza Banking System",
-  category: "web",
-  techType: "react",
-  duration: "1 week",
-  role: "UI/UX Designer, Software Architect, Frontend Developer",
-  technologies: ["React", "TypeScript", "MySQL", "Design Patterns", "UML", "Figma"],
-  description:
-    "An advanced banking system designed to implement 6+ software design patterns for a Software Engineering course. Focused on creating a scalable, maintainable banking platform using behavioral and structural design patterns.",
-  challenge:
-    "Traditional banking systems often become monolithic and difficult to maintain. Needed to demonstrate proper software architecture by implementing design patterns for complex banking operations.",
-  solution:
-    "Implemented Composite, Observer, Strategy, State, Chain of Responsibility, and Adapter patterns for accounts, transactions, notifications, and external integrations.",
-  outcome:
-    "Delivered a scalable banking system demonstrating 6+ behavioral and structural design patterns, with full account, transaction, and admin management.",
-  features: [
-    "Design Patterns Implementation (Composite, Observer, Strategy, State, Chain of Responsibility, Adapter)",
-    "Account Management System (multiple account types with hierarchical structures)",
-    "Transaction Processing (deposits, withdrawals, transfers, scheduled transactions)",
-    "Academic Documentation (UML diagrams, design pattern justifications, test coverage)"
-  ],
-  image: finzaImg, 
-  liveUrl: "#",
-  githubUrl: "https://github.com/danasaadeh/advanced-banking-system"
-},
-{
-  id: 10,
-  title: "Complaints Management System",
-  category: "web",
-  techType: "react",
-  duration: "2 months",
-  role: "Frontend Developer",
-  technologies: [
-    "React 19",
-    "TypeScript",
-    "Vite",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Zustand",
-    "TanStack Query (React Query)",
-    "React Hook Form",
-    "Yup",
-    "i18next",
-    "Axios"
-  ],
-  description:
-    "A modern, scalable complaints management system for government entities, providing end-to-end complaint handling, user management, analytics, and activity tracking with a responsive and accessible UI.",
-  challenge:
-    "Building a large-scale, role-based system with high performance, multi-language support, and maintainable architecture while handling complex workflows and real-time data updates.",
-  solution:
-    "Adopted a feature-based architecture with React and TypeScript, leveraged React Query for caching and synchronization, implemented lazy loading, and enforced role-based access control.",
-  outcome:
-    "Delivered a production-ready complaints management platform with strong performance, clean architecture, and excellent user experience across devices.",
-  features: [
-    "Complaints lifecycle management (create, assign, track, versioning)",
-    "Role-based authentication and protected routes",
-    "Statistics dashboard with charts and KPIs",
-    "Government units and user management",
-    "Activity logs with filtering and export",
-    "Multi-language support (English & Arabic)",
-    "Dark / Light theme support",
-    "Responsive, accessible UI"
-  ],
-  image: complaintsImg, 
-  liveUrl: "#",
-  githubUrl: "https://github.com/YumnaAtaba3/complaints-system"
-},
-// {
-//   id: 11,
-//   title: "Restaurant Management System",
-//   category: "web",
-//   techType: "react",
-//   duration: "1 month",
-//   role: "Frontend Developer",
-//   technologies: [
-//     "React",
-//     "Vite",
-//     "JavaScript (ES6+)",
-//     "Axios",
-//     "React Router",
-//     "Tailwind CSS",
-//     "REST API"
-//   ],
-//   description:
-//     "A restaurant management web application that allows users to browse menu items, search products, make reservations, and access informational pages such as About and Services.",
-//   challenge:
-//     "Designing a scalable frontend that integrates multiple features such as item search, reservations, and authentication while maintaining clean code organization.",
-//   solution:
-//     "Implemented a feature-based React architecture with modular pages, reusable components, and centralized API services using Axios.",
-//   outcome:
-//     "Delivered a responsive and maintainable restaurant management frontend with clear navigation and seamless API integration.",
-//   features: [
-//     "Menu items listing and search",
-//     "Table reservation system",
-//     "User authentication (login)",
-//     "About and Services pages",
-//     "Reusable components architecture",
-//     "Responsive UI for all devices"
-//   ],
-//   image: "/assets/restaurant-system.png",
-//   liveUrl: "#",
-//   githubUrl: "#"
-// }
-
-
-
+    id: 8,
+    title: "Complaints Management System",
+    category: "web",
+    techType: "react",
+    duration: "2025",
+    role: "Frontend Developer",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Zustand",
+      "React Query",
+      "i18next",
+    ],
+    description:
+      "A scalable complaints management system for government entities providing end-to-end complaint lifecycle tracking, role-based access, analytics, and audit logs.",
+    challenge:
+      "Handling complex multi-role workflows, caching, and bilingual English/Arabic interfaces with high performance.",
+    solution:
+      "Implemented feature-based architecture with React Query caching, Zustand state, Shadcn UI components, and strict RBAC routing.",
+    outcome:
+      "Delivered a production-ready civic platform with clean architecture and responsive accessibility.",
+    features: [
+      "Full complaint lifecycle & version tracking",
+      "Role-based authentication & protected routes",
+      "KPI statistics dashboard & activity logs",
+      "Bilingual English & Arabic RTL support",
+    ],
+    image: complaintsImg,
+    liveUrl: "#",
+    githubUrl: "https://github.com/YumnaAtaba3/complaints-system",
+  },
+  {
+    id: 9,
+    title: "Key-Work — E-Commerce Web Application",
+    category: "web",
+    techType: "react",
+    duration: "2025",
+    role: "Frontend Developer",
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Material UI",
+      "Framer Motion",
+      "Axios",
+      "React Router",
+    ],
+    description:
+      "A modern, fully responsive e-commerce web application with dynamic product listings, cart management, authentication, and smooth UI transitions.",
+    challenge:
+      "Building a complete, responsive shopping experience with fluid animations and persistent cart state.",
+    solution:
+      "Implemented a modular React and TypeScript storefront using Material UI, Framer Motion, and Axios.",
+    outcome:
+      "Delivered an engaging, polished e-commerce web application.",
+    features: [
+      "Dynamic product catalog & filtering",
+      "Interactive cart & checkout flow",
+      "Authentication & persistent state",
+      "Smooth Framer Motion transitions",
+    ],
+    image: ecomScreenshot,
+    liveUrl: "https://yumnaataba3.github.io/E-commerce-Final-project",
+    githubUrl: "https://github.com/YumnaAtaba3/E-commerce-Final-project",
+  },
+  {
+    id: 10,
+    title: "Hotel & Travel Booking App",
+    category: "mobile",
+    duration: "2024",
+    role: "Mobile Frontend Developer",
+    technologies: ["Flutter", "Dart", "BLoC", "Firebase", "Google Maps API"],
+    description:
+      "A cross-platform mobile application for hotel and flight bookings with interactive maps, real-time Firebase backend, and clean BLoC state management.",
+    challenge:
+      "Integrating booking flows, interactive map search, and real-time updates seamlessly across Android and iOS.",
+    solution:
+      "Built the mobile app in Flutter using the BLoC pattern, Firebase services, and Google Maps API.",
+    outcome:
+      "Delivered a smooth, responsive cross-platform travel booking experience.",
+    features: [
+      "Cross-platform Flutter architecture",
+      "Hotel & flight booking flows",
+      "Google Maps integration",
+      "BLoC state management & Firebase sync",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop",
+    liveUrl: "#",
+    githubUrl: "#",
+  },
 ];
+
+// ==============================
+// Routing helpers (case study pages)
+// ==============================
+
+/** URL-friendly slug from the project name, e.g. "Flow — AI..." -> "flow" */
+export const getProjectSlug = (project: Project) =>
+  project.title
+    .split(" — ")[0]
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+export const getProjectBySlug = (slug?: string) =>
+  projects.find((p) => getProjectSlug(p) === slug);

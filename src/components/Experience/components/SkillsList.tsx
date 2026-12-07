@@ -18,11 +18,11 @@ const SkillsList: React.FC<{ categories: SkillCategory[] }> = ({
             {cat.title}
           </h4>
 
-          <div className="flex flex-wrap gap-2 ">
+          <div className="flex flex-wrap gap-2">
             {cat.skills.map((skill) => (
               <span
                 key={skill}
-                className={`px-3 py-1 bg-gradient-to-r ${cat.gradientClass} rounded-full border border-muted-foreground  text-sm font-medium hover-scale`}
+                className="px-3.5 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-medium hover:bg-primary/20 transition-colors"
               >
                 {skill}
               </span>

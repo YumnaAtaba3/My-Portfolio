@@ -1,104 +1,65 @@
-
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Mail, Linkedin, Github } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 
-interface ContactInfoItemProps {
-  icon: React.ElementType;
-  value?: string;
-  href: string;
-  label: string;
-}
-
-
-const CompactSocialLink: React.FC<ContactInfoItemProps> = ({
-  icon: Icon,
-  href,
-  label,
-  value,
-}) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const shouldShowValue = value && (Icon === Phone || Icon === MapPin);
-
-  return (
-    <motion.div className="relative flex items-center justify-center">
-      <motion.a
-        href={href}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-        aria-label={label}
-        className="p-2 text-foreground/80 hover:text-primary transition-colors duration-300 rounded-full hover:bg-white/10"
-        whileHover={{ scale: 1.15, rotate: 5 }}
-        whileTap={{ scale: 0.9 }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocus={() => setIsHovered(true)}
-        onBlur={() => setIsHovered(false)}
-      >
-        <Icon className="w-5 h-5" />
-      </motion.a>
-
-      {shouldShowValue && (
-        <motion.div
-          className="absolute bottom-full mb-3 py-1 px-3 bg-card border border-border/70 rounded-lg shadow-xl whitespace-nowrap z-30"
-          initial={{ opacity: 0, y: 10, scale: 0.8 }}
-          animate={{
-            opacity: isHovered ? 1 : 0,
-            y: isHovered ? 0 : 10,
-            scale: isHovered ? 1 : 0.8,
-          }}
-          transition={{ duration: 0.2 }}
-          style={{ pointerEvents: isHovered ? "auto" : "none" }}
-        >
-          <span className="text-xs font-semibold text-primary">
-            {label.split(":")[0]}
-          </span>
-          <p className="text-sm text-foreground/90">{value}</p>
-          <div className="absolute left-1/2 bottom-0 w-2 h-2 transform -translate-x-1/2 translate-y-1/2 rotate-45 bg-card border-b border-r border-border/70"></div>
-        </motion.div>
-      )}
-    </motion.div>
-  );
-};
-
-
-const floatingSocialLinks = [
+const socialLinks = [
   {
     icon: Linkedin,
     href: "https://www.linkedin.com/in/yumna-ataba-b263802aa",
-    label: "LinkedIn Profile",
+    label: "LinkedIn",
   },
   {
     icon: Github,
     href: "https://github.com/YumnaAtaba3",
-    label: "GitHub Profile",
-  },
-  { icon: Mail, href: "mailto:yumnaataba33@gmail.com", label: "Send Email" },
-  {
-    icon: Phone,
-    href: "tel:+963962881645",
-    label: "Call Phone: +963",
-    value: "+963 962 881 645",
+    label: "GitHub",
   },
   {
-    icon: MapPin,
-    href: "#",
-    label: "Location: Syria",
-    value: "Damascus, Syria",
+    icon: Mail,
+    href: "mailto:yumnaataba33@gmail.com",
+    label: "Email",
   },
 ];
 
+const SocialButton: React.FC<(typeof socialLinks)[number]> = ({
+  icon: Icon,
+  href,
+  label,
+}) => {
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={label}
+      className="group relative w-11 h-11 rounded-xl border border-border bg-card text-foreground/70 flex items-center justify-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:border-primary hover:text-white hover:shadow-[0_10px_22px_-8px_hsl(var(--primary)/0.7)]"
+    >
+      <Icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
+      {/* Tooltip */}
+      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-medium text-background opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
+        {label}
+      </span>
+    </a>
+  );
+};
+
 const ContactIconBar: React.FC = () => (
   <motion.div
-    className="absolute -bottom-4 left-0 md:left-1/2 transform -translate-x-1/2 p-2 bg-card/80 backdrop-blur-md rounded-full border border-border/70 shadow-2xl flex gap-1 z-20"
-    style={{ transform: "translateZ(50px)" }}
-    initial={{ opacity: 0, y: 30 }}
+    className="flex flex-wrap items-center gap-3 justify-center lg:justify-start"
+    initial={{ opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay: 1.5 }}
+    transition={{ duration: 0.4, delay: 0.25 }}
   >
-    {floatingSocialLinks.map((item, i) => (
-      <CompactSocialLink key={i} {...item} />
+    {socialLinks.map((item) => (
+      <SocialButton key={item.label} {...item} />
     ))}
+
+    <span className="hidden sm:block w-px h-6 bg-border mx-2" aria-hidden />
+
+    <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      <MapPin className="w-4 h-4 text-primary" />
+      Damascus, Syria
+    </span>
   </motion.div>
 );
 

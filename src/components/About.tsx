@@ -1,252 +1,221 @@
 import React from "react";
-import { motion, Transition, Variants } from "framer-motion";
-import Tilt from "react-parallax-tilt";
-import { Code, Smartphone, Globe, Award, Users, Clock } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  GraduationCap,
+  Languages,
+  Briefcase,
+  Workflow,
+  Code2,
+  Layers,
+  Cpu,
+} from "lucide-react";
 
-// =================== Animations ===================
-const defaultTransition: Transition = {
-  duration: 0.7,
-  ease: "easeOut",
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 60 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { ...defaultTransition, delay: i * 0.2 },
-  }),
-};
-
-// =================== Reusable Components ===================
-interface InfoCardProps {
-  title: string;
-  children: React.ReactNode;
-}
-const InfoCard: React.FC<InfoCardProps> = ({ title, children }) => (
-  <Tilt tiltMaxAngleX={6} tiltMaxAngleY={6} scale={1.03} transitionSpeed={250}>
-    <motion.div
-      className="glass-card p-6 rounded-2xl backdrop-blur-xl border border-white/10
-                 bg-gradient-to-br from-white/10 to-white/5 shadow-xl"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <h4 className="text-lg font-semibold text-foreground mb-3">{title}</h4>
-      {children}
-    </motion.div>
-  </Tilt>
-);
-
-interface HighlightCardProps {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-}
-const HighlightCard: React.FC<HighlightCardProps> = ({
-  icon: Icon,
-  title,
-  description,
-}) => (
-  <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.05} transitionSpeed={300}>
-    <motion.div
-      className="glass-card p-6 rounded-2xl hover:shadow-2xl bg-gradient-to-br
-                 from-blue-500/20 via-indigo-500/10 to-purple-500/10 border border-white/10"
-      whileHover={{ scale: 1.03 }}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="flex items-start gap-4">
-        {/* Fixed-size circle */}
-        <div className="flex-shrink-0 w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500 shadow-lg">
-          <Icon className="w-6 h-6 text-white" />
-        </div>
-
-        <div>
-          <h4 className="text-lg font-semibold text-foreground mb-2">
-            {title}
-          </h4>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </div>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-interface StatCardProps {
-  icon: React.ElementType;
-  label: string;
-  value: string;
-}
-const StatCard: React.FC<StatCardProps> = ({ icon: Icon, label, value }) => (
-  <Tilt tiltMaxAngleX={6} tiltMaxAngleY={6} scale={1.05} transitionSpeed={300}>
-    <motion.div
-      className="glass-card p-6 rounded-2xl text-center bg-gradient-to-br from-blue-500/20 to-purple-500/20
-                 border border-white/10 hover:shadow-xl"
-      whileHover={{ scale: 1.05 }}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      {/* Fixed-size circle */}
-      <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500 shadow-md">
-        <Icon className="w-6 h-6 text-white" />
-      </div>
-      <div className="text-2xl font-bold gradient-text mb-2">{value}</div>
-      <div className="text-sm text-muted-foreground">{label}</div>
-    </motion.div>
-  </Tilt>
-);
-
-// =================== Main Component ===================
 const About: React.FC = () => {
   const stats = [
-    { icon: Code, label: "Projects Completed", value: "6+" },
-    { icon: Users, label: "Happy Clients", value: "10+" },
-    { icon: Clock, label: "Years Experience", value: "2+" },
-    { icon: Award, label: "Success Rate be", value: "95%" },
+    { value: "2+", label: "Years Experience" },
+    { value: "10+", label: "Key Projects" },
+    { value: "20+", label: "Technologies" },
+    { value: "81.55%", label: "Graduation GPA" },
   ];
 
-  const highlights = [
+  const focuses = [
     {
-      icon: Globe,
-      title: "Web Development",
-      description:
-        "Expert in React.js, TypeScript, and modern web technologies",
+      icon: Code2,
+      title: "Frontend & Enterprise Web",
+      text: "React.js, TypeScript, Next.js, Zustand & React Query",
     },
     {
-      icon: Smartphone,
-      title: "Mobile Development",
-      description: "Cross-platform mobile apps using Flutter and Dart",
+      icon: Layers,
+      title: "Software Architecture",
+      text: "Clean Architecture, SOLID Principles & Design Patterns",
     },
     {
-      icon: Code,
-      title: "Frontend Excellence",
-      description:
-        "Creating responsive, accessible, and performant user interfaces",
+      icon: Cpu,
+      title: "AI Workflows & Mobile",
+      text: "RAG, AI Agents, Visual Flows & Flutter",
     },
   ];
 
   return (
     <section
       id="about"
-      className="relative section-spacing bg-surface overflow-hidden"
+      className="relative py-16 lg:py-20 bg-surface/60 dark:bg-background overflow-hidden"
     >
-      {/* ✨ Floating Gradient Orbs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute w-96 h-96 bg-blue-500/20 blur-[120px] rounded-full top-10 left-0 animate-pulse" />
-        <div className="absolute w-96 h-96 bg-purple-500/20 blur-[120px] rounded-full bottom-0 right-0 animate-pulse delay-2000" />
-      </div>
-
-      <div className="section-container relative z-10">
-        {/* Header */}
+      <div className="section-container max-w-5xl relative z-10">
+        {/* Compact Header */}
         <motion.div
-          className="text-center mb-16"
-          initial="hidden"
-          whileInView="visible"
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          variants={fadeUp}
+          transition={{ duration: 0.45 }}
         >
-          <h2 className="text-display gradient-text mb-6">
-            About{" "}
-            <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-              Me
-            </span>
+          <span className="inline-block px-4 py-1 rounded-full bg-[#FCE7F0] dark:bg-pink-500/15 text-[#B54D72] dark:text-pink-200 text-xs font-semibold tracking-wider uppercase mb-3">
+            About Me
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+            Crafting Clean &amp; Scalable{" "}
+            <span className="text-primary">Web Experiences</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I am a detail-oriented Frontend Developer with over 2 years of
-            hands-on experience in designing, developing, and maintaining
-            responsive web and mobile applications.
-          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left Column */}
+        {/* Clean 2-Column Editorial Layout */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Narrative + Inline Focuses + Minimalist Stats */}
           <motion.div
-            className="space-y-6"
-            initial="hidden"
-            whileInView="visible"
+            className="lg:col-span-7 space-y-7"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            variants={fadeUp}
+            transition={{ duration: 0.5 }}
           >
-            <h3 className="text-heading text-foreground">
-              Passionate About Creating Digital Experiences
-            </h3>
+            <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p>
+                I'm a <span className="text-foreground font-medium">Software Engineer &amp; Frontend Developer</span>{" "}
+                with 2+ years of experience building responsive, scalable,
+                production-ready web applications using React.js, TypeScript,
+                JavaScript (ES6+), and Next.js.
+              </p>
+              <p>
+                With a strong focus on Clean Architecture, SOLID principles,
+                and Design Patterns, I build reusable component systems,
+                integrate RESTful APIs, and manage complex state with Redux
+                Toolkit, Zustand, and React Query. Currently, I work full-time
+                at{" "}
+                <a
+                  href="https://reemlink.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-semibold hover:underline underline-offset-4"
+                >
+                  Reem Link Software
+                </a>{" "}
+                in an Agile/Scrum environment.
+              </p>
+            </div>
 
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                My expertise spans React.js, Flutter, JavaScript, and
-                TypeScript, with a strong foundation in UI/UX design, RESTful
-                API integration, and Agile methodologies.
-              </p>
-              <p>
-                I am passionate about continuous learning and delivering
-                user-focused solutions, aiming to contribute to innovative teams
-                and impactful projects.
-              </p>
-              <p>
-                Currently pursuing a Bachelor's degree in Information Technology
-                Engineering at Damascus University with an 83% GPA, expected
-                graduation in 2026.
-              </p>
+            {/* Clean Focus List (No Card Clutter) */}
+            <div className="space-y-3.5 pt-2">
+              {focuses.map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#FCE7F0] dark:bg-pink-500/15 text-[#C76485] dark:text-pink-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <item.icon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-foreground">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-muted-foreground">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Minimalist Horizontal Stats Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-[#F5D6E2] dark:border-border">
+              {stats.map((stat, idx) => (
+                <div key={idx}>
+                  <div className="text-2xl font-bold text-primary">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right Column: Single Unified Profile Info Panel */}
+          <motion.div
+            className="lg:col-span-5 rounded-3xl bg-[#FFF7FA] dark:bg-card border border-[#F5D6E2] dark:border-border p-6 sm:p-7 divide-y divide-[#F5D6E2]/80 dark:divide-border/70 shadow-[0_12px_32px_-12px_rgba(230,138,168,0.16)]"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            {/* Current Role */}
+            <div className="pb-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#E68AA8] text-white flex items-center justify-center shrink-0">
+                <Briefcase className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+                  Current Role
+                </p>
+                <p className="text-sm font-semibold text-foreground">
+                  Frontend Developer
+                </p>
+                <a
+                  href="https://reemlink.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Reem Link Software • Full-Time
+                </a>
+              </div>
             </div>
 
             {/* Education */}
-            <InfoCard title="Education">
-              <div className="space-y-2">
-                <p className="font-medium text-foreground">
-                  Bachelor of Information Technology Engineering
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Damascus University • 2021 - 2026
-                </p>
-                <p className="text-sm text-muted-foreground">GPA: 83%</p>
+            <div className="py-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#FCE7F0] dark:bg-pink-500/15 text-[#C76485] dark:text-pink-300 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-4 h-4" />
               </div>
-            </InfoCard>
-
-            {/* Languages */}
-            <InfoCard title="Languages">
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <p className="font-medium text-foreground">Arabic</p>
-                  <p className="text-sm text-muted-foreground">Native</p>
-                </div>
-                <div className="flex-1">
-                  <p className="font-medium text-foreground">English</p>
-                  <p className="text-sm text-muted-foreground">Advanced</p>
-                </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+                  Education
+                </p>
+                <p className="text-sm font-semibold text-foreground">
+                  B.Sc. Information Technology Engineering
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Damascus University • 2022 – 2026
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  GPA: 81.55% • Graduated 2026
+                </p>
               </div>
-            </InfoCard>
-          </motion.div>
-
-          {/* Right Column */}
-          <motion.div
-            className="space-y-8"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            {/* Highlights */}
-            <div className="space-y-6">
-              {highlights.map((item, i) => (
-                <motion.div key={i} custom={i} variants={fadeUp}>
-                  <HighlightCard {...item} />
-                </motion.div>
-              ))}
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-6">
-              {stats.map((stat, i) => (
-                <motion.div key={i} custom={i} variants={fadeUp}>
-                  <StatCard {...stat} />
-                </motion.div>
-              ))}
+            {/* Graduation Project */}
+            <div className="py-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#FCE7F0] dark:bg-pink-500/15 text-[#C76485] dark:text-pink-300 flex items-center justify-center shrink-0">
+                <Workflow className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
+                  Graduation Project
+                </p>
+                <p className="text-sm font-semibold text-foreground">
+                  AI-Powered Workflow Automation
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  No-code visual builder &amp; RAG Knowledge Base
+                </p>
+              </div>
+            </div>
+
+            {/* Languages */}
+            <div className="pt-5 flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-xl bg-[#FCE7F0] dark:bg-pink-500/15 text-[#C76485] dark:text-pink-300 flex items-center justify-center shrink-0">
+                <Languages className="w-4 h-4" />
+              </div>
+              <div className="w-full">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1.5">
+                  Languages
+                </p>
+                <div className="flex items-center justify-between text-xs sm:text-sm">
+                  <span className="text-foreground font-medium">
+                    Arabic <span className="text-muted-foreground font-normal">(Native)</span>
+                  </span>
+                  <span className="text-foreground font-medium">
+                    English <span className="text-muted-foreground font-normal">(Professional)</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>

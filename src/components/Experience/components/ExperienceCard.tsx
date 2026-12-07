@@ -5,31 +5,33 @@ import { ExperienceItem } from "./types";
 const ExperienceCard: React.FC<{ experience: ExperienceItem }> = ({
   experience,
 }) => (
-  <div className="glass-card p-8 rounded-3xl hover-lift animate-slide-up">
+  <div className="glass-card p-6 sm:p-8 rounded-3xl hover-lift animate-slide-up">
     {/* Header */}
-    <div className="flex items-start justify-between mb-4">
-      <div className="w-16 h-16 circle-primary flex items-center justify-center">
-        <Briefcase className="w-8 h-8 text-white" />
+    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+      <div className="flex items-center gap-4">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center shrink-0 shadow-md">
+          <Briefcase className="w-7 h-7 text-white" />
+        </div>
+        <div>
+          <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+            {experience.title}
+          </h3>
+          <p className="text-base sm:text-lg text-primary font-semibold">
+            {experience.company}
+          </p>
+        </div>
       </div>
 
-      <div className="hidden lg:block text-right flex-shrink-0">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-          <Calendar className="w-4 h-4" />
+      <div className="flex flex-wrap lg:flex-col lg:items-end gap-x-4 gap-y-1 text-sm text-muted-foreground shrink-0">
+        <div className="flex items-center gap-2">
+          <Calendar className="w-4 h-4 text-primary/70" />
           <span>{experience.period}</span>
         </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <MapPin className="w-4 h-4" />
+        <div className="flex items-center gap-2">
+          <MapPin className="w-4 h-4 text-primary/70" />
           <span>{experience.location}</span>
         </div>
       </div>
-    </div>
-
-    {/* Title */}
-    <div className="mb-6">
-      <h3 className="text-2xl font-bold text-foreground mb-2">
-        {experience.title}
-      </h3>
-      <p className="text-lg text-primary font-semibold">{experience.company}</p>
     </div>
 
     <p className="text-muted-foreground leading-relaxed mb-6">
@@ -38,17 +40,17 @@ const ExperienceCard: React.FC<{ experience: ExperienceItem }> = ({
 
     {/* Achievements */}
     {experience.achievements.length > 0 && (
-      <div className="space-y-3">
-        <h4 className="text-lg font-semibold text-foreground">
-          Key Achievements:
+      <div className="space-y-3 pt-4 border-t border-border/60">
+        <h4 className="text-base font-semibold text-foreground">
+          Key Achievements
         </h4>
-        <ul className="space-y-2">
+        <ul className="space-y-2.5">
           {experience.achievements.map((achievement, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 text-muted-foreground"
+              className="flex items-start gap-3 text-sm sm:text-base text-muted-foreground"
             >
-              <div className="w-2 h-2 circle-accent mt-2.5 flex-shrink-0"></div>
+              <span className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
               <span>{achievement}</span>
             </li>
           ))}
@@ -56,28 +58,16 @@ const ExperienceCard: React.FC<{ experience: ExperienceItem }> = ({
       </div>
     )}
 
-    {/* Mobile Metadata */}
-    <div className="mt-6 pt-4 border-t border-muted-foreground/10 lg:hidden">
-      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-        <Calendar className="w-4 h-4" />
-        <span>{experience.period}</span>
-      </div>
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <MapPin className="w-4 h-4" />
-        <span>{experience.location}</span>
-      </div>
-    </div>
-
     {/* Links */}
     {experience.links && (
-      <div className="mt-6 flex flex-wrap gap-4">
+      <div className="mt-6 flex flex-wrap gap-3">
         {experience.links.map((link, idx) => (
           <a
             key={idx}
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 glass-card rounded-full hover-lift text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full hover:bg-primary hover:text-white transition-colors text-sm font-medium"
           >
             <ExternalLink className="w-4 h-4" />
             {link.label}

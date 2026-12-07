@@ -72,33 +72,36 @@ const Header: React.FC = () => {
     >
       <nav className="section-container py-4">
         <div className="flex items-center justify-between">
-          {/* Logo (only visible on desktop) */}
-          <div
-            className="hidden md:block text-2xl font-bold gradient-text cursor-pointer hover-scale"
+          {/* Logo */}
+          <button
+            type="button"
+            className="text-xl sm:text-2xl font-bold tracking-tight cursor-pointer hover-scale flex items-center gap-1"
             onClick={() => scrollToSection("hero")}
           >
-            {/* Yumna */}
-          </div>
+            <span className="gradient-text">Yumna</span>
+            <span className="text-primary">.</span>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <NavItem key={item.id} {...item} onClick={scrollToSection} />
+              <NavItem key={item.id} {...item} onClick={scrollToSection} className="text-sm font-medium" />
             ))}
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           </div>
 
           {/* Mobile Menu */}
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="md:hidden flex items-center space-x-3">
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-foreground hover:text-primary transition-colors duration-300"
+              aria-label="Toggle menu"
+              className="p-2 rounded-xl border border-border text-foreground hover:text-primary hover:border-primary/40 transition-colors duration-300"
             >
               {isMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>

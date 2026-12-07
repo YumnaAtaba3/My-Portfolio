@@ -6,8 +6,8 @@ const CertificatesAndAwards: React.FC<{ certificates: Certificate[] }> = ({
   certificates,
 }) => (
   <div className="glass-card p-8 rounded-3xl h-fit animate-scale-in">
-    <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
-      <Award className="w-6 h-6 text-accent" />
+    <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 text-foreground">
+      <Award className="w-6 h-6 text-primary" />
       Certificates & Awards
     </h3>
 
@@ -18,18 +18,18 @@ const CertificatesAndAwards: React.FC<{ certificates: Certificate[] }> = ({
           href={cert.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex justify-between items-center p-4 rounded-xl border border-muted hover:border-primary transition-all group hover-lift"
+          className="flex justify-between items-center gap-4 p-4 rounded-2xl border border-border hover:border-primary/50 bg-background/40 transition-all group hover-lift"
         >
           <div>
-            <p className="text-lg font-semibold group-hover:text-primary">
+            <p className="text-base sm:text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
               {cert.name}
             </p>
-            <p className="text-sm text-muted-foreground">{cert.issuer}</p>
+            <p className="text-sm text-muted-foreground mt-0.5">{cert.issuer}</p>
           </div>
 
-          <div className="flex flex-col items-end">
-            <span className="text-xl font-bold text-accent">{cert.year}</span>
-            <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
+          <div className="flex flex-col items-end shrink-0 gap-1">
+            <span className="text-lg font-bold text-primary">{cert.year}</span>
+            <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
         </a>
       ))}

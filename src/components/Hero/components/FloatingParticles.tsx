@@ -11,12 +11,12 @@ const FloatingParticles: React.FC = () => {
           key={i}
           className="absolute rounded-full"
           style={{
-            backgroundColor: `hsla(${Math.random() * 360}, 85%, 60%, 0.35)`, // ⬅ أقوى ومرئي
-            width: `${25 + Math.random() * 30}px`,
-            height: `${25 + Math.random() * 30}px`,
+            backgroundColor: `hsla(${320 + Math.random() * 35}, 85%, 65%, 0.22)`,
+            width: `${20 + Math.random() * 24}px`,
+            height: `${20 + Math.random() * 24}px`,
             left: `${Math.random() * 100}%`,
             top: `${Math.random() * 100}%`,
-            filter: "blur(6px)", // ⬅ blur أقل ليظهر فوق الأبيض
+            filter: "blur(8px)",
           }}
           initial={{
             opacity: 0.6,

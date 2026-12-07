@@ -5,7 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 const repoName = "My-Portfolio";
 
- 
+
 
 export default defineConfig({
   base: `/${repoName}/`, // important for GitHub Pages

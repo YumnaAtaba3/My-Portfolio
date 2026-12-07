@@ -1,51 +1,52 @@
-
 export interface SkillCategory {
   title: string;
   skills: string[];
   gradientClass: string;
 }
 
- export  const skillCategories: SkillCategory[] = [
-    {
-      title: "Languages & Frameworks",
-      skills: [
-        "React.js",
-        "Redux.js",
-        "Zustand",
-        "React Query",
-        "Flutter",
-        "JavaScript",
-        "TypeScript",
-        "Dart",
-        "HTML5",
-        "CSS3",
-      ],
-      gradientClass: "bg-gradient-primary",
-    },
-    {
-      title: "Styling & UI",
-      skills: [
-        "Tailwind CSS",
-        "Bootstrap",
-        "Material UI",
-        "Ant Design",
-        "Responsive Design",
-        "UI/UX Design",
-      ],
-      gradientClass: "bg-gradient-secondary",
-    },
-    {
-      title: "Tools & Methodologies",
-      skills: [
-        "Git",
-        "GitHub",
-        "RESTful APIs",
-        "Agile/Scrum",
-        "Project Management",
-        "LocalStorage",
-        // "State Management",
-        "Accessibility Best Practices",
-      ],
-      gradientClass: "bg-gradient-accent",
-    },
-  ];
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Frontend & Mobile",
+    skills: [
+      "React.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Next.js",
+      "HTML5",
+      "CSS3",
+      "Flutter",
+      "Dart",
+    ],
+    gradientClass: "bg-gradient-primary",
+  },
+  {
+    title: "UI, Styling & State",
+    skills: [
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Material UI",
+      "Ant Design",
+      "Redux Toolkit",
+      "Zustand",
+      "React Query",
+      "BLoC",
+    ],
+    gradientClass: "bg-gradient-secondary",
+  },
+  {
+    title: "Architecture, APIs & AI",
+    skills: [
+      "REST APIs",
+      "Axios",
+      "Firebase",
+      "Pusher",
+      "Clean Architecture",
+      "SOLID Principles",
+      "Design Patterns",
+      "RAG & AI Agents",
+      "Python",
+      "Agile/Scrum",
+    ],
+    gradientClass: "bg-gradient-accent",
+  },
+];
