@@ -101,19 +101,21 @@ const FeaturedProject: React.FC<{
       className="group relative grid lg:grid-cols-12 gap-0 rounded-[2rem] overflow-hidden border border-border bg-card shadow-[0_30px_60px_-30px_hsl(var(--primary)/0.35)] mb-8"
     >
       {/* Visual */}
-      <div className="relative lg:col-span-7 p-5 sm:p-8 bg-gradient-to-br from-primary/15 via-secondary/10 to-transparent overflow-hidden">
+      <div className="relative lg:col-span-7 p-5 sm:p-8 pb-6 sm:pb-8 flex flex-col justify-between bg-gradient-to-br from-primary/15 via-secondary/10 to-transparent overflow-hidden">
         <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 right-0 w-64 h-64 rounded-full bg-secondary/20 blur-3xl pointer-events-none" />
 
-        <ProjectScreensSwap
-          images={gallery}
-          name={name}
-          imageClassName={project.imageClassName || "object-top"}
-          onOpen={() => onSelect(project)}
-        />
+        <div className="relative flex-1 flex items-center justify-center">
+          <ProjectScreensSwap
+            images={gallery}
+            name={name}
+            imageClassName={project.imageClassName || "object-top"}
+            onOpen={() => onSelect(project)}
+          />
+        </div>
 
         {gallery.length > 1 && (
-          <p className="relative mt-3 text-center text-[11px] text-muted-foreground">
+          <p className="relative z-20 mt-4 text-center text-xs text-muted-foreground leading-relaxed">
             Drag or click a card to browse · click the front card to open
           </p>
         )}

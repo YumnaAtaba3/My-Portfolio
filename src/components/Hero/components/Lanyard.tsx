@@ -50,7 +50,7 @@ const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 2048;
+const FACE_WIDTH = 1280;
 
 const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
@@ -233,6 +233,7 @@ const loadImage = (cache: Map<string, Promise<HTMLImageElement | null>>, url?: s
     const image = new Image();
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
+    (image as any).fetchPriority = 'high';
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
     image.src = url;

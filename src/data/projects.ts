@@ -26,35 +26,35 @@ export interface Project {
   githubUrl: string;
 }
 
-// New projects from photos-lab
-import flowBuilderImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121343.png";
-import flowAnalyticsImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121132.png";
-import flowTasksImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121013.png";
-import flowScreen4 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121056.png";
-import flowScreen5 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121239.png";
-import flowScreen6 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121418.png";
+// New projects from photos-lab (WebP optimized)
+import flowBuilderImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121343.webp";
+import flowAnalyticsImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121132.webp";
+import flowTasksImg from "../assets/photos-lab/flow/Screenshot 2026-09-14 121013.webp";
+import flowScreen4 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121056.webp";
+import flowScreen5 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121239.webp";
+import flowScreen6 from "../assets/photos-lab/flow/Screenshot 2026-09-14 121418.webp";
 
-import tasksRolesImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095014.png";
-import tasksArchiveImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095154.png";
-import tasksLoginImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 094941.png";
-import tasksScreen4 from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095259.png";
+import tasksRolesImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095014.webp";
+import tasksArchiveImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095154.webp";
+import tasksLoginImg from "../assets/photos-lab/tasks/Screenshot 2026-12-07 094941.webp";
+import tasksScreen4 from "../assets/photos-lab/tasks/Screenshot 2026-12-07 095259.webp";
 
-import reemlinkImg from "../assets/photos-lab/reemlink/Screenshot 2026-12-07 093617.png";
+import reemlinkImg from "../assets/photos-lab/reemlink/Screenshot 2026-12-07 093617.webp";
 
-import ssbEventsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122143.png";
-import ssbLifecycleImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122235.png";
-import ssbSupervisorsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122304.png";
-import ssbLoginImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122039.png";
+import ssbEventsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122143.webp";
+import ssbLifecycleImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122235.webp";
+import ssbSupervisorsImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122304.webp";
+import ssbLoginImg from "../assets/photos-lab/ssb/Screenshot 2026-09-14 122039.webp";
 
-import maxiHeroImg from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122417.png";
-import maxiScreen2 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122454.png";
-import maxiScreen3 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 2522.png";
+import maxiHeroImg from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122417.webp";
+import maxiScreen2 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 122454.webp";
+import maxiScreen3 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 2522.webp";
 
-// Existing core projects
-import umbraImg from "../assets/umbra-cropped.png";
-import finzaImg from "../assets/finza.png";
-import complaintsImg from "../assets/compliants.png";
-import ecomScreenshot from "../assets/Screenshot 2025-11-03 122320.png";
+// Existing core projects (WebP optimized)
+import umbraImg from "../assets/umbra-cropped.webp";
+import finzaImg from "../assets/finza.webp";
+import complaintsImg from "../assets/compliants.webp";
+import ecomScreenshot from "../assets/ecom-store.webp";
 
 export const projects: Project[] = [
   {

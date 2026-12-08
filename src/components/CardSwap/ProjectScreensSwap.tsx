@@ -74,12 +74,16 @@ const ProjectScreensSwap: React.FC<ProjectScreensSwapProps> = ({
                 src={src}
                 alt=""
                 aria-hidden
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="scale-125 blur-2xl opacity-40"
               />
               <img
                 src={src}
                 alt={`${name} screen ${i + 1}`}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 style={{ objectFit: "contain" }}
               />

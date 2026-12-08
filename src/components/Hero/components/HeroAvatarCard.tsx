@@ -1,7 +1,17 @@
 import React from "react";
-import profilePhoto from "../../../assets/photo_2026-12-07_09-36-57.jpg";
+import profilePhoto from "../../../assets/hero-profile.webp";
 import Lanyard from "./Lanyard";
 import { Hand } from "lucide-react";
+
+// Preload hero portrait immediately at module evaluation so it fetches in parallel with WebGL setup
+if (typeof document !== "undefined") {
+  const preload = document.createElement("link");
+  preload.rel = "preload";
+  preload.as = "image";
+  preload.href = profilePhoto;
+  preload.setAttribute("fetchpriority", "high");
+  document.head.appendChild(preload);
+}
 
 const BACK_CARD_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1125" viewBox="0 0 800 1125">
