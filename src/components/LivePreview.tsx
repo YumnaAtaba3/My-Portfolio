@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Loader2, RotateCw } from "lucide-react";
 
-/** Desktop width the site is rendered at before being scaled down to fit. */
-const DESKTOP_WIDTH = 1440;
+/** Desktop viewport the site is rendered at before being scaled down to fit. */
+const DESKTOP_WIDTH = 1920;
+const DESKTOP_HEIGHT = 1080;
+/** Height of the fake browser chrome bar (h-9). */
+const CHROME_HEIGHT = 36;
 
 interface LivePreviewProps {
   url: string;
@@ -15,13 +18,13 @@ interface LivePreviewProps {
  * (no X-Frame-Options / frame-ancestors restriction).
  */
 const LivePreview: React.FC<LivePreviewProps> = ({ url, title }) => {
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [loaded, setLoaded] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    const el = viewportRef.current;
+    const el = containerRef.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
@@ -33,11 +36,20 @@ const LivePreview: React.FC<LivePreviewProps> = ({ url, title }) => {
 
   useEffect(() => setLoaded(false), [url, reloadKey]);
 
-  const scale = box.w ? box.w / DESKTOP_WIDTH : 1;
+  // Fit a 1920×1080 (Full HD) viewport (so the site's 100vh = 1080px) inside the container.
+  const scale =
+    box.w && box.h
+      ? Math.min(box.w / DESKTOP_WIDTH, Math.max(box.h - CHROME_HEIGHT, 0) / DESKTOP_HEIGHT)
+      : 0;
+  const frameW = DESKTOP_WIDTH * scale;
+  const frameH = DESKTOP_HEIGHT * scale;
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <div className="h-full flex flex-col rounded-xl overflow-hidden bg-background ring-1 ring-black/5 dark:ring-white/10 shadow-[0_40px_80px_-30px_rgba(90,20,50,0.45)]">
+    <div ref={containerRef} className="h-full w-full flex items-center justify-center">
+    <div
+      style={{ width: frameW || "100%" }}
+      className="flex flex-col rounded-xl overflow-hidden bg-background ring-1 ring-black/5 dark:ring-white/10 shadow-[0_40px_80px_-30px_rgba(90,20,50,0.45)]">
       {/* Browser chrome */}
       <div className="shrink-0 flex items-center gap-3 px-3 h-9 bg-surface-variant border-b border-border/70">
         <span className="flex gap-1.5 shrink-0">
@@ -70,8 +82,8 @@ const LivePreview: React.FC<LivePreviewProps> = ({ url, title }) => {
       </div>
 
       {/* Scaled viewport */}
-      <div ref={viewportRef} className="relative flex-1 min-h-0 overflow-hidden bg-white">
-        {box.w > 0 && (
+      <div className="relative shrink-0 overflow-hidden bg-white" style={{ height: frameH }}>
+        {scale > 0 && (
           <iframe
             key={reloadKey}
             src={url}
@@ -83,7 +95,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ url, title }) => {
             className="absolute top-0 left-0 border-0 origin-top-left"
             style={{
               width: DESKTOP_WIDTH,
-              height: box.h / scale,
+              height: DESKTOP_HEIGHT,
               transform: `scale(${scale})`,
             }}
           />
@@ -96,6 +108,7 @@ const LivePreview: React.FC<LivePreviewProps> = ({ url, title }) => {
           </div>
         )}
       </div>
+    </div>
     </div>
   );
 };

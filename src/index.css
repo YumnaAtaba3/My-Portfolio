@@ -91,6 +91,13 @@
     @apply border-border;
   }
 
+  html,
+  body {
+    /* Prevent any decorative element from creating a horizontal scrollbar.
+       `clip` (unlike `hidden`) keeps `position: sticky` working. */
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -318,4 +325,17 @@
     font-weight: 600;
     line-height: 1.3;
   }
+}
+
+/* Theme switch: circular reveal from the toggle (see ThemeProvider) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
 }

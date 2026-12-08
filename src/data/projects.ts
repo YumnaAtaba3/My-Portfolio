@@ -375,7 +375,7 @@ export const projects: Project[] = [
       "Smooth Framer Motion transitions",
     ],
     image: ecomScreenshot,
-    liveUrl: "https://yumnaataba3.github.io/E-commerce-Final-project",
+    liveUrl: "https://key-work-ecommerce-final.vercel.app/",
     githubUrl: "https://github.com/YumnaAtaba3/E-commerce-Final-project",
   },
   {
