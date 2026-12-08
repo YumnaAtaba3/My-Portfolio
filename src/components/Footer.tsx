@@ -1,7 +1,47 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Heart, ArrowUp, Linkedin, Github, Mail } from "lucide-react";
 import ParticleSystem from "./Hero/components/FloatingParticles";
+
+/** "Back to top" pill with a circular scroll-progress ring and a looping arrow on hover. */
+const BackToTopButton: React.FC<{ onClick: () => void }> = ({ onClick }) => {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileTap={{ scale: 0.96 }}
+      aria-label="Back to top"
+      className="group mt-4 md:mt-0 inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full border border-border bg-card/80 backdrop-blur shadow-sm text-[13px] font-semibold text-foreground transition-all duration-300 hover:border-primary/40 hover:shadow-[0_14px_30px_-12px_hsl(var(--primary)/0.55)] hover:-translate-y-0.5"
+    >
+      <span className="tracking-wide">Back to top</span>
+
+      <span className="relative w-10 h-10 shrink-0">
+        {/* progress ring */}
+        <svg viewBox="0 0 40 40" className="absolute inset-0 -rotate-90" aria-hidden>
+          <circle cx="20" cy="20" r="18" fill="none" strokeWidth="2" className="stroke-border" />
+          <motion.circle
+            cx="20"
+            cy="20"
+            r="18"
+            fill="none"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="stroke-primary"
+            style={{ pathLength: progress }}
+          />
+        </svg>
+        {/* arrow disc */}
+        <span className="absolute inset-[5px] rounded-full bg-primary text-white overflow-hidden flex items-center justify-center shadow-[0_6px_14px_-6px_hsl(var(--primary)/0.9)] transition-colors group-hover:bg-primary-dark">
+          <ArrowUp className="w-4 h-4 transition-transform duration-300 ease-out group-hover:-translate-y-7" />
+          <ArrowUp className="absolute w-4 h-4 translate-y-7 transition-transform duration-300 ease-out group-hover:translate-y-0" />
+        </span>
+      </span>
+    </motion.button>
+  );
+};
 
 interface SocialButtonProps {
   icon: React.ElementType;
@@ -157,14 +197,7 @@ const Footer: React.FC = () => {
             <span>and lots of coffee ☕</span>
           </div>
 
-          <motion.button
-            onClick={scrollToTop}
-            className="group flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-card border border-pink-200/80 dark:border-border rounded-full hover:border-pink-400 hover:text-pink-600 hover:bg-pink-50/50 shadow-sm hover:-translate-y-0.5 transition-all duration-300 text-sm font-semibold mt-4 md:mt-0"
-            whileTap={{ scale: 0.97 }}
-          >
-            Back to Top
-            <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300" />
-          </motion.button>
+          <BackToTopButton onClick={scrollToTop} />
         </div>
       </div>
     </footer>

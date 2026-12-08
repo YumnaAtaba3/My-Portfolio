@@ -26,7 +26,7 @@ const ProjectScreensSwap: React.FC<ProjectScreensSwapProps> = ({
   width = 560,
   // 30px header + 18px padding/gap, the rest is a 16:9 image area
   height = Math.round((width - 12) * (9 / 16)) + 48,
-  delay = 3800,
+  delay = 2800,
   className = "",
 }) => {
   const { theme } = useTheme();
@@ -44,6 +44,7 @@ const ProjectScreensSwap: React.FC<ProjectScreensSwapProps> = ({
       visibleCards={Math.min(4, images.length)}
       delay={delay}
       cardRadius={16}
+      speed={1.5}
       dim={0.55}
       onChange={(i) => {
         front.current = i;

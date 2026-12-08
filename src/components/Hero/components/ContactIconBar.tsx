@@ -32,9 +32,9 @@ const SocialButton: React.FC<(typeof socialLinks)[number]> = ({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       aria-label={label}
-      className="group relative w-11 h-11 rounded-xl border border-border bg-card text-foreground/70 flex items-center justify-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:border-primary hover:text-white hover:shadow-[0_10px_22px_-8px_hsl(var(--primary)/0.7)]"
+      className="group relative w-9 h-9 rounded-lg border border-border bg-card text-foreground/70 flex items-center justify-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:border-primary hover:text-white hover:shadow-[0_10px_22px_-8px_hsl(var(--primary)/0.7)]"
     >
-      <Icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
+      <Icon className="w-4 h-4" strokeWidth={1.9} />
       {/* Tooltip */}
       <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-medium text-background opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
         {label}
@@ -56,8 +56,8 @@ const ContactIconBar: React.FC = () => (
 
     <span className="hidden sm:block w-px h-6 bg-border mx-2" aria-hidden />
 
-    <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-      <MapPin className="w-4 h-4 text-primary" />
+    <span className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
+      <MapPin className="w-3.5 h-3.5 text-primary" />
       Damascus, Syria
     </span>
   </motion.div>

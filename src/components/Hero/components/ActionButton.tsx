@@ -33,7 +33,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
       whileHover={{ y: -3, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 380, damping: 22 }}
-      className={`group relative overflow-hidden cursor-pointer px-6 py-2.5 rounded-full inline-flex items-center justify-center gap-2 font-semibold text-sm tracking-wide whitespace-nowrap transition-all duration-300 ${variantClasses[variant]}`}
+      className={`group relative overflow-hidden cursor-pointer px-5 py-2 rounded-full inline-flex items-center justify-center gap-2 font-semibold text-[13px] tracking-wide whitespace-nowrap transition-all duration-300 ${variantClasses[variant]}`}
     >
       {/* Smooth solid blush fill sweep on hover for soft/secondary buttons */}
       {variant !== "primary" && (

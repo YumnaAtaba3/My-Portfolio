@@ -34,7 +34,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* pt clears the fixed header so the lanyard strap never runs behind the nav */}
-      <div className="section-container relative z-10 w-full pt-32 pb-20 lg:pt-32 lg:pb-20">
+      <div className="section-container relative z-10 w-full pt-20 pb-24 lg:pt-20 lg:pb-24">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-8 items-center">
           {/* Left Side: Typography and Call to Action */}
           <HeroContent

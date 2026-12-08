@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -6,7 +6,7 @@ import {
   ChevronDown,
   ExternalLink,
   Github,
-  Sparkles,
+  Star,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import ProjectScreensSwap from "@/components/CardSwap/ProjectScreensSwap";
@@ -123,7 +123,7 @@ const FeaturedProject: React.FC<{
       <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col">
         <div className="flex items-center gap-3 mb-5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase tracking-wider">
-            <Sparkles className="w-3 h-3" />
+            <Star className="w-3 h-3 fill-current" />
             Featured
           </span>
           <span className="text-xs text-muted-foreground">{project.duration}</span>
@@ -182,93 +182,119 @@ const FeaturedProject: React.FC<{
 const ProjectCard: React.FC<{
   project: Project;
   number: number;
+  delay?: number;
   onSelect: (p: Project) => void;
-}> = ({ project, onSelect }) => {
+}> = ({ project, onSelect, delay = 0 }) => {
   const gallery = getGallery(project);
   const { name, tagline } = splitTitle(project.title);
-  const techPreview = project.technologies.slice(0, 3).join(" · ");
   const techMore = project.technologies.length - 3;
 
   return (
     <motion.article
-      layout
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.35 }}
-      className="group relative flex flex-col h-full rounded-3xl border border-border bg-card overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_28px_50px_-28px_hsl(var(--primary)/0.5)]"
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      role="link"
+      tabIndex={0}
+      aria-label={`Open ${name} case study`}
+      onClick={() => onSelect(project)}
+      onKeyDown={(e) => e.key === "Enter" && onSelect(project)}
+      className="group relative flex flex-col h-full cursor-pointer rounded-3xl bg-white dark:bg-card border border-[#F3D2DF] dark:border-border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E68AA8] shadow-[0_10px_28px_-16px_rgba(230,138,168,0.25)] hover:shadow-[0_22px_44px_-18px_rgba(230,138,168,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      {/* Preview stage — full, uncropped screenshot floating on a soft backdrop */}
-      <button
-        type="button"
-        onClick={() => onSelect(project)}
-        aria-label={`Open ${name} case study`}
-        className="relative block aspect-[16/11] overflow-hidden bg-gradient-to-br from-primary/[0.09] via-surface to-secondary/[0.12] text-left"
-      >
-        <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(hsl(var(--primary)/0.12)_1px,transparent_1px)] [background-size:16px_16px] opacity-70" />
-        <div className="absolute inset-0 flex items-center justify-center p-6">
+      {/* ---------- Clean Full-Bleed UI Preview ---------- */}
+      {/* 2.2:1 matches the screenshots, so they show whole; other ratios sit on a blurred fill */}
+      <div className="relative aspect-[2.2/1] w-full overflow-hidden bg-[#FFF5F9] dark:bg-surface-variant border-b border-[#F5D6E2]/70 dark:border-border">
+        <img
+          src={gallery[0]}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-50"
+        />
+        <div
+          className="relative w-full h-full"
+          style={
+            project.cardImageScale
+              ? { transform: `scale(${project.cardImageScale})` }
+              : undefined
+          }
+        >
           <img
             src={gallery[0]}
             alt={project.title}
             loading="lazy"
-            className="max-w-full max-h-full w-auto h-auto rounded-lg border border-border/60 shadow-[0_18px_40px_-16px_rgba(40,10,25,0.35)] transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:-translate-y-1"
+            className={`w-full h-full ${
+              project.cardImageFit === "cover" ? "object-cover object-center" : "object-contain"
+            } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
           />
         </div>
-      </button>
 
-      {/* Body */}
-      <div className="flex flex-col flex-1 p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          {project.duration}
-          <span className="mx-1.5 text-primary">•</span>
-          {project.category === "web" ? "Web App" : "Mobile App"}
-        </p>
+        {/* Subtle bottom scrim on hover */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E1522]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-        <h3
-          onClick={() => onSelect(project)}
-          className="mt-2 cursor-pointer text-xl font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-1"
-        >
+        {/* Hover View Pill */}
+        <div className="pointer-events-none absolute bottom-3 right-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#E68AA8] text-white text-[11px] font-semibold shadow-md">
+            View Project
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </div>
+
+      {/* ---------- Card Body ---------- */}
+      <div className="flex flex-col flex-1 p-5">
+        <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug tracking-tight group-hover:text-primary transition-colors line-clamp-1">
           {name}
         </h3>
         {tagline && (
-          <p className="mt-0.5 text-sm font-medium text-primary-dark/80 dark:text-primary-light/80 line-clamp-1">
+          <p className="mt-0.5 text-xs font-medium text-[#C76485] dark:text-pink-300 line-clamp-1">
             {tagline}
           </p>
         )}
 
-        <p className="mt-3 text-sm text-muted-foreground leading-6 line-clamp-2">
+        <p className="mt-2.5 text-xs sm:text-[13px] text-muted-foreground leading-relaxed line-clamp-2">
           {project.description}
         </p>
 
-        <p className="mt-4 text-xs text-foreground/60 truncate">
-          {techPreview}
-          {techMore > 0 && <span className="text-muted-foreground"> · +{techMore}</span>}
-        </p>
+        {/* Soft Pastel Tech Pills */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 3).map((tech) => (
+            <span
+              key={tech}
+              className="px-2.5 py-0.5 rounded-full bg-[#FFF4F8] dark:bg-pink-500/10 text-[#B54D72] dark:text-pink-200 border border-[#F5D6E2]/80 dark:border-pink-500/20 text-[11px] font-medium"
+            >
+              {tech}
+            </span>
+          ))}
+          {techMore > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-[11px] font-medium">
+              +{techMore}
+            </span>
+          )}
+        </div>
 
-        {/* spacer keeps every footer aligned to the bottom */}
         <div className="flex-1" />
 
-        <div className="mt-5 pt-4 border-t border-border flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-primary transition-colors"
-          >
-            View case study
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+        {/* Clean Footer */}
+        <div className="mt-4 pt-3.5 border-t border-[#F5D6E2]/70 dark:border-border flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B54D72] dark:text-pink-300 group-hover:text-[#9C3B5E] transition-colors">
+            Case Study
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {hasLink(project.liveUrl) && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 aria-label={`Visit ${name} live`}
                 title="Live site"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:bg-primary hover:border-primary hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E68AA8] hover:bg-[#DC7A9A] text-white text-[11px] font-semibold transition-colors"
               >
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-3 h-3" />
+                Live
               </a>
             )}
             {hasLink(project.githubUrl) && (
@@ -276,11 +302,12 @@ const ProjectCard: React.FC<{
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 aria-label={`${name} source code`}
                 title="Source code"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:bg-foreground hover:border-foreground hover:text-background transition-colors"
+                className="w-7 h-7 rounded-full bg-[#FCE7F0] dark:bg-pink-500/15 text-[#B54D72] dark:text-pink-200 hover:bg-[#E68AA8] hover:text-white flex items-center justify-center transition-colors"
               >
-                <Github className="w-4 h-4" />
+                <Github className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -296,6 +323,21 @@ const Projects: React.FC = () => {
   const navigate = useNavigate();
   const openProject = (p: Project) => navigate(`/projects/${getProjectSlug(p)}`);
   const [showAll, setShowAll] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+  const anchorTop = useRef<number | null>(null);
+
+  // Keep the button under the cursor when collapsing, so the page never "jumps away".
+  useLayoutEffect(() => {
+    if (anchorTop.current === null || !moreRef.current) return;
+    const diff = moreRef.current.getBoundingClientRect().top - anchorTop.current;
+    anchorTop.current = null;
+    if (diff) window.scrollBy({ top: diff, behavior: "instant" as ScrollBehavior });
+  }, [showAll]);
+
+  const toggleShowAll = () => {
+    if (showAll && moreRef.current) anchorTop.current = moreRef.current.getBoundingClientRect().top;
+    setShowAll((v) => !v);
+  };
 
   const filters = useMemo(
     () => [
@@ -323,6 +365,8 @@ const Projects: React.FC = () => {
   const [featured, ...rest] = filtered;
   const visibleRest = showAll ? rest : rest.slice(0, INITIAL_VISIBLE - 1);
   const hiddenCount = rest.length - visibleRest.length;
+  const shownCount = (featured ? 1 : 0) + visibleRest.length;
+  const initialCount = INITIAL_VISIBLE - 1;
 
   return (
     <section id="projects" className="relative py-20 lg:py-28 bg-surface/60 dark:bg-surface overflow-hidden">
@@ -424,32 +468,44 @@ const Projects: React.FC = () => {
         </AnimatePresence>
 
         {/* Grid */}
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {visibleRest.map((project, i) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                number={i + 2}
-                onSelect={openProject}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleRest.map((project, i) => (
+            <ProjectCard
+              key={`${activeCategory}-${project.id}`}
+              project={project}
+              number={i + 2}
+              // newly revealed cards cascade in; the first batch staggers lightly
+              delay={i >= initialCount ? (i - initialCount) * 0.08 : (i % 3) * 0.06}
+              onSelect={openProject}
+            />
+          ))}
+        </div>
 
         {/* Show more */}
-        {rest.length > INITIAL_VISIBLE - 1 && (
-          <div className="mt-12 flex justify-center">
+        {rest.length > initialCount && (
+          <div ref={moreRef} className="mt-14 flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={() => setShowAll((v) => !v)}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-card text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+              onClick={toggleShowAll}
+              aria-expanded={showAll}
+              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full border border-border bg-card shadow-sm text-sm font-semibold text-foreground transition-all duration-300 hover:border-primary/40 hover:shadow-[0_14px_30px_-14px_hsl(var(--primary)/0.6)]"
             >
-              {showAll ? "Show less" : `Show ${hiddenCount} more project${hiddenCount > 1 ? "s" : ""}`}
-              <ChevronDown
-                className={`w-4 h-4 transition-transform ${showAll ? "rotate-180" : "group-hover:translate-y-0.5"}`}
-              />
+              {showAll ? "Show fewer projects" : `Show ${hiddenCount} more project${hiddenCount > 1 ? "s" : ""}`}
+              <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} />
+              </span>
             </button>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="tabular-nums">
+                Showing <span className="font-semibold text-foreground">{shownCount}</span> of {filtered.length}
+              </span>
+              <span className="w-24 h-1 rounded-full bg-border overflow-hidden">
+                <span
+                  className="block h-full rounded-full bg-primary transition-all duration-500"
+                  style={{ width: `${(shownCount / filtered.length) * 100}%` }}
+                />
+              </span>
+            </div>
           </div>
         )}
       </div>

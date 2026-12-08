@@ -18,6 +18,10 @@ export interface Project {
   image: string;
   images?: string[];
   imageClassName?: string;
+  /** Grid card only: "cover" fills the preview box (good for photos); default shows the whole image. */
+  cardImageFit?: "cover" | "contain";
+  /** Grid card only: zoom for images narrower than the 2.2:1 preview box (trims empty margins). */
+  cardImageScale?: number;
   liveUrl: string;
   githubUrl: string;
 }
@@ -47,7 +51,7 @@ import maxiScreen2 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 
 import maxiScreen3 from "../assets/photos-lab/maxi-barber/Screenshot 2026-09-14 2522.png";
 
 // Existing core projects
-import umbraImg from "../assets/Screenshot 2025-11-13 203657.png";
+import umbraImg from "../assets/umbra-cropped.png";
 import finzaImg from "../assets/finza.png";
 import complaintsImg from "../assets/compliants.png";
 import ecomScreenshot from "../assets/Screenshot 2025-11-03 122320.png";
@@ -268,6 +272,7 @@ export const projects: Project[] = [
       "Comprehensive UML architecture documentation",
     ],
     image: finzaImg,
+    cardImageScale: 1.25,
     liveUrl: "#",
     githubUrl: "https://github.com/danasaadeh/advanced-banking-system",
   },
@@ -336,6 +341,7 @@ export const projects: Project[] = [
       "Bilingual English & Arabic RTL support",
     ],
     image: complaintsImg,
+    cardImageScale: 1.25,
     liveUrl: "#",
     githubUrl: "https://github.com/YumnaAtaba3/complaints-system",
   },
@@ -395,6 +401,7 @@ export const projects: Project[] = [
     ],
     image:
       "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop",
+    cardImageFit: "cover",
     liveUrl: "#",
     githubUrl: "#",
   },

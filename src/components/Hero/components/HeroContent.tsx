@@ -45,13 +45,13 @@ const RotatingWord: React.FC = () => {
       <AnimatePresence mode="wait">
         <motion.span
           key={ROTATING_WORDS[i]}
-          initial={{ y: "70%", opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-70%", opacity: 0, filter: "blur(6px)" }}
+          initial={{ y: "70%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: "-70%", opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="gradient-text whitespace-nowrap"
+          className="inline-block whitespace-nowrap"
         >
-          {ROTATING_WORDS[i]}
+          <span className="gradient-text">{ROTATING_WORDS[i]}</span>
         </motion.span>
       </AnimatePresence>
     </span>
@@ -74,7 +74,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
       {/* Name */}
       <motion.h1
         variants={item}
-        className="text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-[-0.03em] leading-[1.02] text-foreground"
+        className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-foreground"
       >
         Yumna{" "}
         <span className="relative inline-block">
@@ -103,7 +103,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
       {/* Role + rotating value proposition */}
       <motion.p
         variants={item}
-        className="mt-6 text-xl sm:text-2xl font-semibold text-foreground/90 leading-snug"
+        className="mt-5 text-lg sm:text-xl font-semibold text-foreground/90 leading-snug"
       >
         Frontend Engineer building
         <br className="hidden sm:block" /> <RotatingWord />
@@ -111,7 +111,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
 
       <motion.p
         variants={item}
-        className="mt-5 text-sm sm:text-base text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-7"
+        className="mt-4 text-sm text-muted-foreground max-w-lg mx-auto lg:mx-0 leading-7"
       >
         2+ years crafting responsive, high-performance products with React,
         TypeScript and Next.js. Currently building at{" "}
@@ -129,7 +129,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
       {/* CTAs */}
       <motion.div
         variants={item}
-        className="mt-8 flex flex-wrap items-center gap-3 justify-center lg:justify-start"
+        className="mt-7 flex flex-wrap items-center gap-3 justify-center lg:justify-start"
       >
         <ActionButton
           label="View My Work"
@@ -143,7 +143,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
             href={CV_DOWNLOAD_URL}
             target={CV_DOWNLOAD_URL.startsWith("http") ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 pl-5 pr-4 py-2.5 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+            className="group inline-flex items-center gap-2 pl-4 pr-3 py-2 text-[13px] font-semibold text-foreground hover:text-primary transition-colors"
           >
             Download CV
             <Download className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -154,7 +154,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
             onClick={() => setIsCvPreviewOpen(true)}
             aria-label="Preview CV"
             title="Preview CV"
-            className="px-3.5 py-2.5 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
+            className="px-3 py-2 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
           >
             <Eye className="w-4 h-4" />
           </button>
@@ -164,12 +164,12 @@ const HeroContent: React.FC<HeroContentProps> = ({
       {/* Stats */}
       <motion.dl
         variants={item}
-        className="mt-10 flex items-stretch justify-center lg:justify-start divide-x divide-border"
+        className="mt-8 flex items-stretch justify-center lg:justify-start divide-x divide-border"
       >
         {STATS.map((s) => (
-          <div key={s.label} className="px-5 first:pl-0 last:pr-0 sm:px-7">
+          <div key={s.label} className="px-4 first:pl-0 last:pr-0 sm:px-6">
             <dt className="sr-only">{s.label.replace("\n", " ")}</dt>
-            <dd className="text-3xl sm:text-4xl font-bold text-foreground tabular-nums tracking-tight">
+            <dd className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums tracking-tight">
               {s.value}
             </dd>
             <dd className="mt-1 text-[11px] sm:text-xs text-muted-foreground leading-tight whitespace-pre-line text-left">
@@ -180,7 +180,7 @@ const HeroContent: React.FC<HeroContentProps> = ({
       </motion.dl>
 
       {/* Socials */}
-      <motion.div variants={item} className="mt-10 pt-8 border-t border-border/70">
+      <motion.div variants={item} className="mt-8 pt-6 border-t border-border/70 max-w-lg mx-auto lg:mx-0">
         <ContactIconBar />
       </motion.div>
 

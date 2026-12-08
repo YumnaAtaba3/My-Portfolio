@@ -40,12 +40,12 @@ const HeroAvatarCard: React.FC = () => {
   return (
     <div className="relative flex flex-col items-center justify-start order-1 lg:order-2 lg:self-start mt-4 lg:mt-6 w-full">
       {/* Halo behind the badge */}
-      <div className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 w-[340px] h-[340px] sm:w-[420px] sm:h-[420px]">
+      <div className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 w-[310px] h-[310px] sm:w-[380px] sm:h-[380px]">
         <div className="absolute inset-6 rounded-full border border-primary/20" />
         <div className="absolute -inset-8 rounded-full border border-dashed border-primary/15 animate-rotate" />
       </div>
 
-      <div className="w-full h-[460px] sm:h-[520px] lg:h-[560px] relative">
+      <div className="w-full h-[440px] sm:h-[490px] lg:h-[530px] relative">
         <Lanyard
           frontImage={profilePhoto}
           backImage={BACK_CARD_URL}

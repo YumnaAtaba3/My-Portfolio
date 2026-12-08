@@ -18,16 +18,16 @@ const ScrollIndicator: React.FC<ScrollIndicatorProps> = ({
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ delay: 1.2 }}
-    className="group absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+    className="group absolute bottom-14 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
   >
-    <span className="relative w-6 h-10 rounded-full border-2 border-current flex justify-center">
+    <span className="relative w-5 h-8 rounded-full border-2 border-current flex justify-center">
       <motion.span
         className="absolute top-2 w-1 h-2 rounded-full bg-current"
         animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
         transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
       />
     </span>
-    <span className="text-[10px] font-semibold uppercase tracking-[0.25em]">
+    <span className="text-[9px] font-semibold uppercase tracking-[0.25em]">
       Scroll
     </span>
   </motion.button>
